@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBrasil - do campo para a mesa</title>
+    <style>
+        /* Variáveis de Cores para Modo Claro/Escuro */
+        :root {
+            --bg-body: #f4f6f4;
+            --bg-card: #fff;
+            --text-main: #333;
+            --text-sub: #666;
+            --header-bg: #1b4332;
+            --header-text: #fff;
+        }
+
+        /* Classes ativadas pelo Modo Escuro */
+        body.dark-mode {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #b0b0b0;
+            --header-bg: #0a1f16;
+        }
+
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Definição de tamanho base em rem para acessibilidade */
+        html {
+            font-size: 16px; 
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #52b788;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #52b788;
+        }
+
+        /* Controles de Acessibilidade */
+        .accessibility-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .acc-btn {
+            background-color: #2d6a4f;
+            color: #fff;
+            border: 1px solid #52b788;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .acc-btn:hover {
+            background-color: #52b788;
+            color: #1b4332;
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoddC-Q_-FOvSgLjYMo8HVVvSaAzf3MfUOCg&s) no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #52b788;
+            color: #1b4332;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #40916c;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Seção Sobre Nós */
+        .about {
+            padding: 80px 0;
+            background-color: var(--bg-card);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #52b788;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #52b788;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Seção de Serviços/Produtos */
+        .services {
+            padding: 80px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: #52b788;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #081c15;
+            color: #aaa;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-right {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                padding: 0;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>AgroBrasil</h1>
+            </div>
+            <div class="nav-right">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#servicos">Diferenciais</a></li>
+                    </ul>
+                </nav>
+                <div class="accessibility-controls">
+                    <button class="acc-btn" onclick="alterarFonte(1)" title="Aumentar Letra">A+</button>
+                    <button class="acc-btn" onclick="alterarFonte(-1)" title="Diminuir Letra">A-</button>
+                    <button class="acc-btn" onclick="toggleModoEscuro()" id="dark-btn" title="Alternar Modo Escuro">Contrast 🌓</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h2>Brasil segue liderando quando o negócio é o agro</h2>
+            <p>Unimos a força do campo com a precisão da tecnologia para cultivar resultados extraordinários no seu negócio rural.</p>
+            <a href="#servicos" class="btn">Conheça Nosso Agro</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="about">
+        <div class="container">
+            <h2 class="section-title">Quem Somos</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>O Brasil é uma das maiores potências agropecuárias do mundo e atua como um dos principais garantidores da segurança alimentar global, sendo frequentemente chamado de "celeiro do mundo".</p>
+                    <p>O setor representa cerca de 25% do PIB brasileiro, é responsável por quase metade das exportações do país e emprega aproximadamente 26% da força de trabalho nacional.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI2nmBRwPT5FbJvLKjJdjgrSpzeMmwYeDxVA&s" alt="Campo cultivado do Agronegócio">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="container">
+            <h2 class="section-title">Nossos diferenciais</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚜</div>
+                    <h3>Agricultura de Precisão</h3>
+                    <p>Uso de sensores, drones e mapeamento de solo para aplicar insumos na quantidade exata, aumentando a produtividade.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌱</div>
+                    <h3>Manejo Sustentável</h3>
+                    <p>Consultoria especializada em técnicas de cultivo que regeneram o solo e reduzem os impactos ambientais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Gestão de Safra</h3>
+                    <p>Sistemas inteligentes para controle de custos, previsão de colheita e análise de dados de mercado em tempo real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AgroBrasil - O país agrícola.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para Alternar o Modo Escuro
+        function toggleModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Função para Alterar o Tamanho da Fonte (Base do HTML em rem)
+        let tamanhoAtual = 16; // 16px é o padrão
+        function alterarFonte(direcao) {
+            const html = document.documentElement;
+            tamanhoAtual += direcao * 2; // aumenta ou diminui de 2 em 2 pixels
+            
+            // Limites para não quebrar o layout totalmente
+            if (tamanhoAtual < 12) tamanhoAtual = 12;
+            if (tamanhoAtual > 24) tamanhoAtual = 24;
+            
+            html.style.fontSize = tamanhoAtual + 'px';
+        }
+    </script>
+
+</body>
+</html>
