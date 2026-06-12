@@ -1,7 +1,11 @@
-# AGRINHO-
-VAI DAR CERTO CONFIE NO SEUS SONHOS MAS, SONHE ACORDADO PARA REALIZAR. 
-O Projeto Agrinho é o maior programa de responsabilidade social do Sistema FAEP/SENAR-PR, cruzando as fronteiras das salas de aula para conectar os jovens ao campo.
+# AGRINHO-Sobre o Site: AgroBrasil
+O AgroBrasil é uma página institucional moderna e responsiva voltada para o setor do agronegócio brasileiro. Com a proposta de unir a força do campo à precisão da tecnologia, o site funciona como um cartão de visitas digital para apresentar diferenciais competitivos do setor, como a agricultura de precisão, o manejo sustentável e a gestão inteligente de safras.
 
-Criado com o objetivo de incentivar a pesquisa, a criatividade e a conscientização, o Agrinho convida estudantes e professores a refletirem sobre temas essenciais, como a sustentabilidade, a inovação tecnológica no campo, a cidadania e a preservação ambiental.
+Principais Destaques do Projeto:
+Acessibilidade e Usabilidade: O site conta com recursos práticos e inclusivos diretamente no cabeçalho, permitindo que o usuário aumente ou diminua o tamanho da fonte e alterne para o Modo Escuro (Contraste) com apenas um clique.
 
-Muito mais do que um concurso de redação, desenho ou robótica, o projeto mostra como a força do agronegócio e o cuidado com a natureza caminham de mãos dadas. Participar do Agrinho é a oportunidade perfeita para soltar a imaginação, exercitar o pensamento crítico e perceber que, independentemente de morarmos na cidade ou no campo, o futuro do nosso planeta depende das sementes que plantamos hoje.
+Design Fluido e Responsivo: Desenvolvido com técnicas de CSS moderno (Flexbox e Grid), o layout se adapta perfeitamente a computadores, tablets e smartphones.
+
+Identidade Visual: Utiliza uma paleta de cores baseada em tons de verde e elementos visuais (como emojis e seções bem divididas) que remetem diretamente à natureza, à sustentabilidade e à tecnologia agrícola.
+
+É uma excelente estrutura de Landing Page focada em destacar a relevância do Brasil como uma das maiores potências agropecuárias do mundo.
